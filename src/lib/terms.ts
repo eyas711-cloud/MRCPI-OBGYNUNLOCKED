@@ -2,6 +2,7 @@
 export const TERMS_VERSION = "2026-12-22";
 
 export const COURSE_FEE_LABEL = "2,000 SAR (or the equivalent of 550 USD)";
+export const EXTENSION_FEE_LABEL = "1,000 SAR or the equivalent of 275 USD";
 export const COURSE_DURATION_LABEL = "9 weeks";
 
 export const ENROLMENT_CONDITIONS: { title: string; body: string }[] = [
@@ -12,7 +13,7 @@ export const ENROLMENT_CONDITIONS: { title: string; body: string }[] = [
   },
   {
     title: "Course duration and extension",
-    body: `The course fee is ${COURSE_FEE_LABEL}, and course access runs for ${COURSE_DURATION_LABEL} from the date access is activated. If you need access beyond that period, whether because of an examination delay or by your own choice, an extension fee of 50% of the total course fee applies.`,
+    body: `The course fee is ${COURSE_FEE_LABEL}, and course access runs for ${COURSE_DURATION_LABEL} from the date access is activated. If you need access beyond that period, whether because of an examination delay or by your own choice, an extension fee of 50% of the total course fee (${EXTENSION_FEE_LABEL}) applies.`,
   },
   {
     title: "Refunds",
