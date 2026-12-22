@@ -55,7 +55,7 @@ export default function AcceptTermsPage() {
             Enrolment Conditions
           </h1>
           <p className="text-sm mt-2" style={{ color: "rgba(26,26,26,0.55)" }}>
-            Please review and accept the conditions below to continue to your course.
+            Please review and accept the conditions below to finish your registration.
           </p>
         </div>
 
