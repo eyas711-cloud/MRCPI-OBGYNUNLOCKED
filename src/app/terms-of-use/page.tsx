@@ -1,3 +1,5 @@
+import { ENROLMENT_CONDITIONS } from "@/lib/terms";
+
 export const metadata = { title: "Terms of Use" };
 
 export default function TermsOfUsePage() {
@@ -65,8 +67,20 @@ export default function TermsOfUsePage() {
             </p>
           </div>
 
+          <div id="enrolment" className="scroll-mt-24">
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>6. Enrolment Conditions</h2>
+            <p className="mb-3">By registering, you agree to the following conditions:</p>
+            <ul className="list-disc pl-6 space-y-3">
+              {ENROLMENT_CONDITIONS.map((c) => (
+                <li key={c.title}>
+                  <strong>{c.title}.</strong> {c.body}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>6. Mock OSCE Sessions</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>7. Mock OSCE Sessions</h2>
             <p className="mb-3">
               Live mock OSCE sessions are conducted via secure video call at a mutually agreed time. Please note the following:
             </p>
@@ -78,7 +92,7 @@ export default function TermsOfUsePage() {
           </div>
 
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>7. Intellectual Property</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>8. Intellectual Property</h2>
             <p className="mb-3">
               All content on this platform — including but not limited to video sessions, PDF materials, flashcards, brain maps, feedback notes, and written materials — is the exclusive intellectual property of MRCPI-OBGYN Unlocked and Dr. Einas Diab.
             </p>
@@ -95,7 +109,7 @@ export default function TermsOfUsePage() {
           </div>
 
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>8. Disclaimer</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>9. Disclaimer</h2>
             <p className="mb-3">
               The content provided on this platform is intended solely for examination preparation purposes. It does not constitute medical advice, clinical guidelines, or a substitute for professional clinical judgement.
             </p>
@@ -105,28 +119,28 @@ export default function TermsOfUsePage() {
           </div>
 
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>9. Limitation of Liability</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>10. Limitation of Liability</h2>
             <p>
               To the fullest extent permitted by applicable law, MRCPI-OBGYN Unlocked and Dr. Einas Diab shall not be liable for any indirect, incidental, or consequential damages arising from your use of this platform, including but not limited to examination results, loss of data, or technical interruptions.
             </p>
           </div>
 
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>10. Termination</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>11. Termination</h2>
             <p>
               We reserve the right to suspend or terminate your account at our discretion if you are found to be in breach of these Terms of Use, without obligation to provide a refund or compensation.
             </p>
           </div>
 
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>11. Changes to These Terms</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>12. Changes to These Terms</h2>
             <p>
               We may update these Terms of Use from time to time. Changes will be posted on this page with an updated date. Continued use of the platform after changes are posted constitutes your acceptance of the revised terms.
             </p>
           </div>
 
           <div>
-            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>12. Contact</h2>
+            <h2 className="font-serif font-semibold text-xl mb-3" style={{ color: "var(--navy)" }}>13. Contact</h2>
             <p>
               For any questions regarding these Terms of Use, please contact us at{" "}
               <a href="mailto:info@mrcpi-obgynunlocked.com" style={{ color: "var(--teal)" }}>info@mrcpi-obgynunlocked.com</a>.

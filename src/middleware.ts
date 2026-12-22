@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { TERMS_VERSION } from "@/lib/terms";
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -41,7 +42,7 @@ export async function middleware(request: NextRequest) {
   if (user && (pathname.startsWith("/admin") || pathname.startsWith("/dashboard"))) {
     const { data: profile } = await supabase
       .from("profiles")
-      .select("role, status")
+      .select("role, status, terms_version")
       .eq("id", user.id)
       .single();
 
@@ -63,6 +64,11 @@ export async function middleware(request: NextRequest) {
     // Student trying to access /admin → access denied
     if (pathname.startsWith("/admin") && profile.role === "student") {
       return NextResponse.redirect(new URL("/access-denied", request.url));
+    }
+
+    // Students must accept the current enrolment conditions
+    if (profile.role === "student" && profile.terms_version !== TERMS_VERSION) {
+      return NextResponse.redirect(new URL("/accept-terms", request.url));
     }
 
     // Admin trying to use /dashboard → send to admin panel

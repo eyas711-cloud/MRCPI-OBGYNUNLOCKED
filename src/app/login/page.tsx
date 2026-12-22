@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { LogIn, Eye, EyeOff, AlertCircle, Mail, UserPlus } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { TERMS_VERSION, ENROLMENT_CONDITIONS } from "@/lib/terms";
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -25,6 +26,7 @@ function LoginForm() {
     password: "",
     confirm: "",
   });
+  const [agreed, setAgreed] = useState(false);
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,6 +89,10 @@ function LoginForm() {
       setError("Password must be at least 8 characters.");
       return;
     }
+    if (!agreed) {
+      setError("Please read and accept the Enrolment Conditions to continue.");
+      return;
+    }
 
     setLoading(true);
 
@@ -94,7 +100,7 @@ function LoginForm() {
       email: registerForm.email.trim().toLowerCase(),
       password: registerForm.password,
       options: {
-        data: { full_name: registerForm.fullName.trim() },
+        data: { full_name: registerForm.fullName.trim(), terms_version: TERMS_VERSION },
       },
     });
 
@@ -147,6 +153,7 @@ function LoginForm() {
       "Registration submitted! Your account is pending admin approval. You will be notified once access is granted."
     );
     setRegisterForm({ fullName: "", email: "", password: "", confirm: "" });
+    setAgreed(false);
   };
 
   return (
@@ -430,9 +437,38 @@ function LoginForm() {
                   style={{ borderColor: "rgba(15,76,92,0.2)", color: "var(--ink)" }}
                 />
               </div>
+              <div
+                className="rounded-lg border px-4 py-4 space-y-3"
+                style={{ borderColor: "rgba(15,76,92,0.15)", backgroundColor: "rgba(15,76,92,0.02)" }}
+              >
+                <p className="text-xs font-semibold" style={{ color: "var(--navy)" }}>Enrolment Conditions</p>
+                <ul className="space-y-2">
+                  {ENROLMENT_CONDITIONS.map((c) => (
+                    <li key={c.title} className="text-xs leading-relaxed" style={{ color: "rgba(26,26,26,0.65)" }}>
+                      <strong style={{ color: "rgba(26,26,26,0.8)" }}>{c.title}.</strong> {c.body}
+                    </li>
+                  ))}
+                </ul>
+                <label htmlFor="reg-agree" className="flex items-start gap-2.5 cursor-pointer pt-1">
+                  <input
+                    id="reg-agree"
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 flex-shrink-0 cursor-pointer"
+                    style={{ accentColor: "var(--navy)" }}
+                  />
+                  <span className="text-xs leading-relaxed" style={{ color: "rgba(26,26,26,0.75)" }}>
+                    I have read and agree to the Enrolment Conditions above and the{" "}
+                    <Link href="/terms-of-use#enrolment" target="_blank" className="font-semibold underline" style={{ color: "var(--teal)" }}>
+                      Terms of Use
+                    </Link>.
+                  </span>
+                </label>
+              </div>
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || !agreed}
                 className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-lg font-semibold text-sm transition-all hover:opacity-90 disabled:opacity-60"
                 style={{ backgroundColor: "var(--navy)", color: "white" }}
               >

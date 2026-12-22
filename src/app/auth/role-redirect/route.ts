@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase-server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import nodemailer from "nodemailer";
+import { TERMS_VERSION } from "@/lib/terms";
 
 function createServiceClient() {
   return createSupabaseClient(
@@ -51,7 +52,7 @@ export async function GET() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role, status, full_name, email")
+    .select("role, status, full_name, email, terms_version")
     .eq("id", user.id)
     .single();
 
@@ -68,6 +69,11 @@ export async function GET() {
   // Pending or rejected → hold page
   if (!profile || profile.status === "pending" || profile.status === "rejected") {
     redirect("/pending-approval");
+  }
+
+  // Students must accept the current enrolment conditions
+  if (profile.role === "student" && profile.terms_version !== TERMS_VERSION) {
+    redirect("/accept-terms");
   }
 
   // Check if this is a reinstated student logging in for the first time
